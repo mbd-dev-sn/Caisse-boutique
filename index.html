@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caisse de la Boutique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="caisse">
+        <h1>🧾 Caisse de la boutique</h1>
+
+        <div class="bilan-jour">
+            <span>Clients : <strong id="nb-clients">0</strong></span>
+            <span>Recette : <strong id="recette-jour">0 FCFA</strong></span>
+            <button id="btn-cloture" type="button" title="Remettre la journée à zéro">↺</button>
+        </div>
+
+        <label for="article">Article</label>
+        <input type="text" id="article" placeholder="ex: Pain">
+
+        <label for="prix">Prix unitaire (FCFA)</label>
+        <input type="number" id="prix" placeholder="ex: 150">
+
+        <label for="quantite">Quantité</label>
+        <input type="number" id="quantite" placeholder="ex: 4">
+
+        <div class="actions">
+            <button id="btn-ajouter" type="button">+ Ajouter au ticket</button>
+            <button id="btn-reset" type="button">Nouveau client</button>
+        </div>
+        
+
+        <label for="recu">Montant donné par le client (FCFA)</label>
+        <input type="number" id="recu" placeholder="ex: 1000">
+
+        <div class="ticket">
+            <ul id="liste-articles">
+                <li class="vide">Ticket vide</li>
+            </ul>
+            <hr class="separateur">
+            <p>Total à payer : <strong id="total">0 FCFA</strong></p>
+            <p class="message" id="message"></p>
+        </div>
+        <button id="btn-imprimer" type="button">🖨️ Imprimer le ticket</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

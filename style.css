@@ -1,0 +1,297 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    color: #1e293b;
+}
+
+.caisse {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 16px 22px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12);
+}
+
+.caisse h1 {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #0f172a;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+    margin-top: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1.5px solid #93c5fd; /* Bordure plus nette */
+    border-radius: 10px;
+    font-size: 1rem;
+    color: #0f172a; /* Texte saisi bien noir */
+    background-color: #fefce8;
+    transition: all 0.2s ease;
+}
+
+input::placeholder {
+    color: #64748b; /* Exemple "ex: Pain" plus foncé et lisible */
+    opacity: 1;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#btn-calculer {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+#btn-calculer:hover {
+    background-color: #1d4ed8;
+}
+
+#btn-reset {
+    background-color: #f59e0b;
+    color: #ffffff;
+}
+
+#btn-reset:hover {
+    background-color: #d97706;
+}
+
+#btn-reset:hover {
+    background-color: #059669;
+}
+
+#btn-reset:hover {
+    background-color: #e2e8f0;
+}
+
+/* Style réaliste de ticket de caisse */
+.ticket {
+    margin-top: 14px;
+    padding: 10px;
+    background-color: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.ticket p {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.ticket strong {
+    font-size: 1.15rem;
+    color: #0f172a;
+}
+
+/* Badges de statut (monnaie ou manque) */
+.message {
+    margin-top: 12px;
+    margin-bottom: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-align: center;
+}
+
+.message:empty {
+    display: none;
+}
+
+.message.ok {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+.message.manque {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+#btn-ajouter {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+#btn-ajouter:hover {
+    background-color: #1d4ed8;
+}
+
+#liste-articles {
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+#liste-articles li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    font-size: 0.92rem;
+}
+
+#liste-articles li.vide {
+    color: #64748b;
+}
+
+.separateur {
+    border: none;
+    border-top: 1px dashed #94a3b8;
+    margin: 10px 0;
+}
+button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+.ligne-droite {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-suppr {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex: none;
+}
+
+.btn-suppr:hover {
+    background-color: #fca5a5;
+}
+/* Bouton Imprimer */
+#btn-imprimer {
+    width: 100%;
+    margin-top: 10px;
+    background-color: #10b981;
+    color: #ffffff;
+}
+
+#btn-imprimer:hover {
+    background-color: #059669;
+}
+
+/* Mise en page spéciale au moment d'imprimer */
+@media print {
+    body {
+        background: none;
+        padding: 0;
+    }
+
+    .caisse {
+        box-shadow: none;
+        max-width: 100%;
+    }
+
+    label, input, .actions, #btn-imprimer, .btn-suppr, .bilan-jour {
+        display: none !important;
+    }
+
+    .ticket {
+        border: 1px solid #000;
+        margin-top: 0;
+    }
+}
+/* Bandeau Recette du jour */
+.bilan-jour {
+    display: flex;
+    justify-content: space-between;
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.bilan-jour strong {
+    color: #1d4ed8;
+}
+.bilan-jour {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+#btn-cloture {
+    flex: 0 0 auto;
+    width: auto;
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+#btn-cloture:hover {
+    background-color: #bfdbfe;
+}
