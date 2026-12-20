@@ -295,3 +295,90 @@ button {
 #btn-cloture:hover {
     background-color: #bfdbfe;
 }
+
+
+@media print {
+  @page {
+    margin: 10mm;
+  }
+
+  html, body {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    display: block !important;
+  }
+
+  /* Masquez uniquement les éléments parasites connus (badge Netlify et vos boutons/inputs) */
+  iframe,
+  div[style*="z-index"],
+  button,
+  input {
+    display: none !important;
+  }
+}
+
+@media print {
+  /* Supprime l'URL et le titre ajoutés automatiquement par le navigateur */
+  @page {
+    margin: 0;
+  }
+
+  html, body {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 10mm !important;
+    background: #ffffff !important;
+    display: block !important;
+  }
+
+  /* Donne la largeur d'un vrai ticket de caisse (80mm) et le centre */
+  body > div,
+  main,
+  section {
+    max-width: 80mm !important;
+    width: 80mm !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+  }
+
+  /* Masque les éléments inutiles */
+  iframe,
+  div[style*="z-index"],
+  button,
+  input,
+  label {
+    display: none !important;
+  }
+}
+
+
+#infos-ticket,
+#merci-ticket {
+  display: none;
+}
+
+/* Visibles uniquement à l'impression */
+@media print {
+  #infos-ticket {
+    display: block !important;
+    text-align: center;
+    font-size: 11px;
+    color: #333333;
+    margin: 4px 0 10px 0;
+  }
+
+  #merci-ticket {
+    display: block !important;
+    text-align: center;
+    font-size: 12px;
+    font-style: italic;
+    color: #000000;
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px dashed #999999;
+  }
+}
