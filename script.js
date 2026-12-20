@@ -145,3 +145,48 @@ btnCloture.addEventListener("click", function () {
         mettreAJourBilan();
     }
 });
+
+function preparerInfosTicket() {
+  const maintenant = new Date();
+  const dateFormatee = maintenant.toLocaleDateString('fr-FR');
+  const heureFormatee = maintenant.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
+  // 1. Gestion du numéro de ticket (sauvegardé dans le navigateur)
+  let numeroTicket = parseInt(localStorage.getItem('numeroTicket')) || 1;
+  // Formate sur 3 chiffres : 001, 002, etc.
+  const numeroFormate = String(numeroTicket).padStart(3, '0');
+
+  let blocInfos = document.getElementById('infos-ticket');
+  if (!blocInfos) {
+    blocInfos = document.createElement('p');
+    blocInfos.id = 'infos-ticket';
+    const titre = document.querySelector('h1');
+    if (titre) {
+      titre.insertAdjacentElement('afterend', blocInfos);
+    }
+  }
+  blocInfos.textContent = 'Ticket #' + numeroFormate + ' | ' + dateFormatee + ' à ' + heureFormatee;
+
+  // 2. Ajout du message de remerciement tout en bas du reçu
+  let blocMerci = document.getElementById('merci-ticket');
+  if (!blocMerci) {
+    blocMerci = document.createElement('p');
+    blocMerci.id = 'merci-ticket';
+    blocMerci.textContent = 'Merci de votre visite et à bientôt !';
+    
+    // L'insère à la fin du conteneur principal
+    const conteneur = document.querySelector('body > div, main, section');
+    if (conteneur) {
+      conteneur.appendChild(blocMerci);
+    }
+  }
+}
+
+// Prépare le ticket avant l'impression
+window.addEventListener('beforeprint', preparerInfosTicket);
+
+// Passe au numéro suivant une fois l'impression terminée
+window.addEventListener('afterprint', function() {
+  let numeroTicket = parseInt(localStorage.getItem('numeroTicket')) || 1;
+  localStorage.setItem('numeroTicket', numeroTicket + 1);
+});
